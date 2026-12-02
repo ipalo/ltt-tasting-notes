@@ -1,0 +1,45 @@
+{
+  "$comment": "One folder per edition. Build: python3 tools/build.py. Scrape: python3 tools/scrape.py <year>.",
+  "year": 2026,
+  "name": "La Terra Trema 2026",
+  "short_name": "LTT 2026",
+  "storage_prefix": "ltt26",
+  "event": {
+    "url": "https://www.laterratrema.org/fiera/la-terra-trema-2026/",
+    "dates": [
+      "2026-11-28",
+      "2026-11-29"
+    ],
+    "venue": "SOS Fornace, via Risorgimento 18, Rho (MI)"
+  },
+  "source": {
+    "index_url": "https://www.laterratrema.org/fiera/la-terra-trema-2026/",
+    "categories": [
+      "Vignaioli"
+    ],
+    "site": "laterratrema.org",
+    "license": "CC BY-NC-SA 3.0 IT",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+    "exclude_products": "(?i)vermouth|succo d.uva|\\bmost\\b"
+  },
+  "overrides": {
+    "producers": {
+      "p010": {
+        "location": "San Dorligo della Valle (TS)"
+      },
+      "p037": {
+        "location": "Gioia del Colle (BA)"
+      },
+      "p059": {
+        "location": "Bevagna (PG)"
+      },
+      "p091": {
+        "location": "Cutrofiano (LE)"
+      },
+      "p092": {
+        "location": "Cagliari (CA)"
+      }
+    },
+    "wines": {}
+  }
+}

@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f2e9">
+<script>
+// Apply saved theme before first paint (no white flash in a dark hall). Per-device setting.
+try { const t = localStorage.getItem('__PREFIX__.theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="__SHORT__">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex">
+<script>
+// Manifest is fetched with CORS: Chrome blocks it on file://, so add it only when served over http(s).
+if (/^https?:$/.test(location.protocol)) document.write('<link rel="manifest" href="manifest.webmanifest">');
+</script>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>__SHORT__ · Taccuino di degustazione</title>
+<style>:root{color-scheme:light;--paper:#f7f2e9;--card:#fffcf6;--ink:#2e2724;--muted:#675b54;--wine:#742c3c;--wine-fill:#742c3c;--on-accent:#fff;--wine-soft:#f3e5e6;--line:#d5c9b9;--soft:#ece3d5;--green:#36633f;--green-fill:#36633f;--green-soft:#e2eee2;--green-line:#b8d3b8;--amber:#8a5d0c;--amber-soft:#f7ead0;--amber-line:#d9a640;--star:#c48a12;--star-off:#d8cdbf;--field:#fffdf9;--field-line:#b5a796;--placeholder:#8a7d73;--danger:#9b1c1c;--danger-line:#cc9999;--tag-bg:#f6f1e9;--focus:#12666c;--shadow:rgba(60,30,20,.14);--backdrop:rgba(40,25,20,.45);--toast-bg:#2e2724;--toast-fg:#fff;--t-rosso:#772434;--t-rosso-bg:#f3e5e6;--t-rosso-line:#e0bfc4;--t-bianco:#685718;--t-bianco-bg:#f4efd6;--t-bianco-line:#dfd3a8;--t-rosato:#863c4c;--t-rosato-bg:#f8e6e3;--t-rosato-line:#e3c2b9;--t-orange:#83421f;--t-orange-bg:#f7e5cd;--t-orange-line:#dfbf94;--nav:62px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#16110e;--card:#211a16;--ink:#eee4d9;--muted:#b3a497;--wine:#eba4b2;--wine-fill:#96394e;--on-accent:#fff;--wine-soft:#3b2027;--line:#3e332c;--soft:#2b231e;--green:#97d2a3;--green-fill:#3c7849;--green-soft:#1e3123;--green-line:#365d3f;--amber:#e8bf6c;--amber-soft:#382b13;--amber-line:#8c6b2b;--star:#f2b63e;--star-off:#4b3f36;--field:#1b1512;--field-line:#5c4d42;--placeholder:#8f8074;--danger:#ff9e9e;--danger-line:#7c3d3d;--tag-bg:#2b231e;--focus:#63cad2;--shadow:rgba(0,0,0,.5);--backdrop:rgba(0,0,0,.62);--toast-bg:#eee4d9;--toast-fg:#16110e;--t-rosso:#f2a9b4;--t-rosso-bg:#3a1f25;--t-rosso-line:#5f3039;--t-bianco:#e8d78e;--t-bianco-bg:#2f2913;--t-bianco-line:#564b23;--t-rosato:#f4b6ab;--t-rosato-bg:#3a2420;--t-rosato-line:#603b34;--t-orange:#f1b47d;--t-orange-bg:#392616;--t-orange-line:#62411f}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#16110e;--card:#211a16;--ink:#eee4d9;--muted:#b3a497;--wine:#eba4b2;--wine-fill:#96394e;--on-accent:#fff;--wine-soft:#3b2027;--line:#3e332c;--soft:#2b231e;--green:#97d2a3;--green-fill:#3c7849;--green-soft:#1e3123;--green-line:#365d3f;--amber:#e8bf6c;--amber-soft:#382b13;--amber-line:#8c6b2b;--star:#f2b63e;--star-off:#4b3f36;--field:#1b1512;--field-line:#5c4d42;--placeholder:#8f8074;--danger:#ff9e9e;--danger-line:#7c3d3d;--tag-bg:#2b231e;--focus:#63cad2;--shadow:rgba(0,0,0,.5);--backdrop:rgba(0,0,0,.62);--toast-bg:#eee4d9;--toast-fg:#16110e;--t-rosso:#f2a9b4;--t-rosso-bg:#3a1f25;--t-rosso-line:#5f3039;--t-bianco:#e8d78e;--t-bianco-bg:#2f2913;--t-bianco-line:#564b23;--t-rosato:#f4b6ab;--t-rosato-bg:#3a2420;--t-rosato-line:#603b34;--t-orange:#f1b47d;--t-orange-bg:#392616;--t-orange-line:#62411f}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(var(--nav) + var(--sab) + 20px);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--wine);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}
+input,select,textarea{width:100%;border:1px solid var(--field-line);background:var(--field);border-radius:9px;padding:9px 11px;font-size:16px;min-height:44px}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+textarea{resize:none;line-height:1.4;overflow:hidden;min-height:62px;display:block}
+.btn,.ghost,.mini{border:1px solid var(--wine);border-radius:9px;min-height:44px;padding:8px 14px;font-weight:650;background:var(--wine-fill);color:var(--on-accent)}
+.ghost{background:transparent;color:var(--wine)}
+.ghost.danger{color:var(--danger);border-color:var(--danger-line)}
+.mini{min-height:36px;padding:4px 10px;font-size:.85rem;background:transparent;color:var(--wine);white-space:nowrap}
+.hint{font-size:.8rem;color:var(--muted);margin:4px 0 8px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding-top:var(--sat)}
+.bar{display:flex;align-items:center;gap:4px;max-width:760px;margin:auto;padding:4px 6px 4px 14px;min-height:52px}
+.bar h1{flex:1;min-width:0;margin:0;font:400 1.22rem/1.2 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:0;background:none;font-size:1.5rem;color:var(--wine);text-decoration:none;border-radius:10px;padding:0}
+#back{font-size:2.1rem;margin-left:-10px;line-height:1}
+#net{font-size:.7rem;font-weight:700;background:var(--amber-soft);color:var(--amber);padding:2px 8px;border-radius:20px}
+#saved{font-size:.72rem;color:var(--green);opacity:0;transition:opacity .4s}
+#saved.on{opacity:1}
+#searchrow{max-width:760px;margin:auto;padding:0 12px 10px}
+main{max-width:760px;margin:auto;padding:12px}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sab)}
+.tabs a{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:var(--nav);text-decoration:none;color:var(--muted);font-size:.74rem;gap:3px}
+.tabs .ic{font-size:1.35rem;line-height:1}
+.tabs a[aria-current=page]{color:var(--wine);font-weight:750}
+.tabs b{background:var(--wine-fill);color:var(--on-accent);border-radius:10px;padding:0 6px;font-size:.66rem;margin-left:3px;font-weight:700}
+.tabs b:empty{display:none}
+
+/* filters */
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:30px;min-height:38px;padding:6px 14px;color:var(--muted);font-size:.9rem}
+.seg button[aria-pressed=true]{background:var(--wine-fill);border-color:var(--wine-fill);color:var(--on-accent);font-weight:650}
+.filters .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters select.set{border-color:var(--wine);background:var(--wine-soft);color:var(--wine);font-weight:650}
+.filters .hint{margin:0;display:flex;align-items:center;gap:8px}
+.count{font-size:.82rem;color:var(--muted);margin:2px 2px 8px}
+
+/* producer list */
+.plist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.prow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;text-decoration:none;color:inherit;border-top:1px solid var(--soft);min-height:60px}
+.prow:first-child{border-top:0}
+.prow:active{background:var(--soft)}
+.pmain{min-width:0;display:flex;flex-direction:column}
+.pmain strong{font-weight:650}
+.pmain small{color:var(--muted);font-size:.8rem}
+.pmain .hits{color:var(--wine)}
+.pside{display:flex;gap:5px;align-items:center;flex:none;font-size:.78rem}
+.prog{border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+.visited .prog{background:var(--green-soft);border-color:var(--green-line);color:var(--green);font-weight:650}
+.prow::after{content:"›";color:var(--line);font-size:1.5rem;margin-left:2px}
+
+/* badges & tags */
+.badge{border-radius:20px;padding:1px 8px;font-size:.75rem;font-weight:650;white-space:nowrap}
+.badge.maybe{background:var(--amber-soft);color:var(--amber)}
+.badge.paid{background:var(--green-soft);color:var(--green)}
+.badge.booked{background:var(--wine-soft);color:var(--wine)}
+.badge.picked{background:var(--green-fill);color:var(--on-accent)}
+.badge.todo{background:var(--amber-soft);color:var(--amber)}
+.tag.af{border-style:dotted}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{border:1px solid var(--line);border-radius:20px;padding:0 7px;font-size:.7rem;color:var(--muted);background:var(--tag-bg)}
+.tag.c-rosso{color:var(--t-rosso);background:var(--t-rosso-bg);border-color:var(--t-rosso-line)}
+.tag.c-bianco{color:var(--t-bianco);background:var(--t-bianco-bg);border-color:var(--t-bianco-line)}
+.tag.c-rosato{color:var(--t-rosato);background:var(--t-rosato-bg);border-color:var(--t-rosato-line)}
+.tag.c-orange{color:var(--t-orange);background:var(--t-orange-bg);border-color:var(--t-orange-line)}
+.tag.mine{border-style:dashed;color:var(--wine)}
+.tag.user::after{content:" ✎";font-size:.85em;opacity:.7}
+.typesel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
+.typesel label{display:flex;flex-direction:column;gap:3px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.typesel select{font-size:16px;padding:8px}
+.typesel select.set{border-color:var(--wine);background:var(--wine-soft);color:var(--wine);font-weight:650}
+
+/* producer page */
+.phead{margin:2px 2px 14px}
+.phead .loc{margin:0;color:var(--muted);font-size:.85rem}
+.phead h2{font-size:1.9rem;margin:2px 0 6px}
+.progline{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
+.progline b{color:var(--ink)}
+.pfields{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:start}
+.pfields label{font-size:.75rem;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.wlist{display:flex;flex-direction:column;gap:10px}
+
+/* wine card */
+.w{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;scroll-margin-top:120px;overflow:hidden}
+.w.is-tasted{border-left-color:var(--wine)}
+.w.is-maybe{border-left-color:var(--amber-line)}
+.w.is-booked{border-left-color:var(--green-line)}
+.w.is-paid,.w.is-picked{border-left-color:var(--green)}
+.w.open{box-shadow:0 4px 18px var(--shadow)}
+.whead{display:flex;width:100%;gap:10px;justify-content:space-between;align-items:flex-start;text-align:left;background:none;border:0;padding:12px 12px 12px 12px;min-height:60px}
+.wt{min-width:0;flex:1}
+.wn{font-weight:650;overflow-wrap:anywhere}
+.yr{color:var(--muted);font-weight:400}
+.ws{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;max-width:42%;text-align:right}
+.wp{font:400 1.15rem Georgia,serif;color:var(--wine);white-space:nowrap}
+.wp.edited::after{content:" ✎";font:.7rem system-ui;color:var(--muted)}
+.mstars{color:var(--star);font-size:.85rem;letter-spacing:1px;white-space:nowrap}
+.mstars .off{color:var(--star-off)}
+.tick{font-size:.74rem;color:var(--wine)}
+.wbody{padding:0 12px 14px;border-top:1px dashed var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;margin:10px 0 4px;color:var(--muted)}
+details>summary{cursor:pointer;color:var(--wine);font-size:.86rem;font-weight:650;padding:8px 0;min-height:36px;list-style-position:inside}
+details ul{margin:0 0 6px;padding-left:18px;font-size:.85rem;color:var(--muted)}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:8px;font-weight:650;min-height:44px}
+.chk input{width:24px;height:24px;min-height:0;accent-color:var(--wine)}
+.stars{display:flex}
+.star{width:44px;height:44px;border:0;background:none;font-size:1.85rem;line-height:1;color:var(--star-off);padding:0}
+.star.on{color:var(--star)}
+.pricef{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0 10px}
+.pricef>span:first-child{font-weight:650;font-size:.9rem}
+.pricef small{grid-column:1/-1;color:var(--muted);font-size:.75rem}
+.eur{display:flex;align-items:center;gap:6px;font-weight:650}
+.eur input,.paid input{width:96px;text-align:right}
+.sec{border:0;padding:0;margin:0 0 12px}
+.sec legend{font:400 1.08rem Georgia,serif;color:var(--wine);padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--field);border-radius:20px;min-height:36px;padding:4px 11px;font-size:.86rem;color:var(--ink)}
+.chip.on{background:var(--wine-fill);border-color:var(--wine-fill);color:var(--on-accent)}
+.buy{background:var(--soft);border-radius:10px;padding:10px;margin:4px 0 12px}
+.buyseg{display:grid;grid-template-columns:.6fr 1fr 1fr 1fr 1fr;gap:5px}
+.buyseg button{min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-weight:650;font-size:.74rem;color:var(--muted);padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+.buyseg button i{font-style:normal;font-size:1.05rem}
+.buyseg button[data-v=maybe][aria-pressed=true]{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber)}
+.buyseg button[data-v=booked][aria-pressed=true]{background:var(--wine-soft);border-color:var(--wine);color:var(--wine)}
+.buyseg button[data-v=paid][aria-pressed=true]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.buyseg button[data-v=picked][aria-pressed=true]{background:var(--green-fill);border-color:var(--green-fill);color:var(--on-accent)}
+.friends{background:var(--soft);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.friends h4{margin:0 0 2px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fl{padding:5px 0;border-top:1px dashed var(--line)}
+.friends h4+.fl{border-top:0}
+.brow .fl{border-top:0;padding:0}
+.fl p{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.fl small{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.fp{font:400 .95rem Georgia,serif;color:var(--wine)}
+.fcount{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.fprod{font-size:.82rem;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
+.fprod.pad{margin:2px 14px 0}
+.add.share{border-style:solid}
+.paste{display:flex;gap:8px;margin:10px 0 8px}
+.paste input{flex:1;min-width:0}
+.flist{list-style:none;margin:10px 0 0;padding:0}
+.flist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--soft)}
+.flist small{display:block;color:var(--muted);font-size:.78rem}
+.afhint{font-size:.75rem;color:var(--muted);margin:-4px 0 6px}
+.buyseg button[data-v=""][aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--muted)}
+.buyrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:1.3rem;font-weight:700;color:var(--wine)}
+.qty output{min-width:30px;text-align:center;font-weight:750;font-size:1.1rem}
+.qty span{font-size:.8rem;color:var(--muted)}
+.paid{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:650}
+.sub{font-weight:750;margin-left:auto}
+.crow{display:flex;gap:8px;margin-bottom:8px}
+.crow button{flex:1}
+.close{width:100%;min-height:40px}
+.add{width:100%;margin:14px 0 6px;border-style:dashed}
+.cat li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;list-style:none;margin-left:-18px}
+.src{font-size:.85rem}
+
+/* tastings */
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.lhead p{margin:0;font-size:.85rem;color:var(--muted)}
+.lhead select{width:auto}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid var(--soft);text-decoration:none;color:inherit}
+.arow:first-child{border-top:0}
+.arow:active{background:var(--soft)}
+.am{min-width:0;display:flex;flex-direction:column}
+.am small{color:var(--muted);font-size:.8rem}
+.am .notes{color:var(--ink);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.as{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+
+/* purchases */
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tot span{display:block;font-size:.75rem;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.tot strong{font:400 1.45rem Georgia,serif}
+.tot small{display:block;font-size:.78rem;color:var(--muted)}
+.tot.b strong{color:var(--green)}
+.tot small b{color:var(--ink)}
+.tot.m strong{color:var(--amber)}
+.tot.all{grid-column:1/-1}
+.budgetbar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex;margin-top:6px}
+.budgetbar i{display:block;height:100%}
+.budgetbar .bb{background:var(--green-fill)}
+.budgetbar .bm{background:var(--amber-line)}
+.budget{display:flex;align-items:center;gap:8px;font-weight:650;font-size:.9rem;margin:0 0 14px}
+.budget input{width:120px;text-align:right}
+.group{margin:0 0 18px}
+.group h3{font-size:1.35rem;margin:0 0 6px}
+.gp{font-size:.78rem;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 0}
+.brow{padding:10px 14px;border-top:1px solid var(--soft)}
+.gp+.brow{border-top:0}
+.bname{display:block;text-decoration:none;color:inherit;font-weight:650}
+.bname small{color:var(--muted);font-weight:400}
+.bctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:6px}
+.bact{display:flex;gap:8px;margin-top:8px}
+.bact button{flex:1}
+.actions{display:flex;flex-direction:column;gap:8px}
+
+/* info */
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.box h3{font-size:1.3rem;margin:0 0 8px}
+.box p{margin:6px 0;font-size:.92rem}
+.box .actions button{width:100%}
+
+/* dialog */
+dialog{border:0;border-radius:16px;padding:0;width:calc(100% - 24px);max-width:560px;margin:calc(var(--sat) + 16px) auto auto;background:var(--card);color:var(--ink);box-shadow:0 10px 40px var(--shadow)}
+dialog::backdrop{background:var(--backdrop)}
+dialog form{padding:16px;display:flex;flex-direction:column;gap:10px}
+dialog h2{margin:0;font-size:1.5rem}
+dialog label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dact{display:flex;gap:8px;margin-top:4px}
+.dact button{flex:1}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--sab) + 12px);z-index:40;max-width:520px;margin:auto;background:var(--toast-bg);color:var(--toast-fg);border-radius:10px;padding:12px 14px;font-size:.9rem;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+@media (min-width:700px){.totals{grid-template-columns:1fr 1fr 1fr}.tot.all{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <button id="back" class="icon" type="button" aria-label="Indietro" hidden>‹</button>
+    <h1 id="title">Taccuino</h1>
+    <span id="net" hidden>offline</span>
+    <span id="saved" aria-live="polite">salvato ✓</span>
+    <button id="themeBtn" class="icon" type="button" data-act="theme-cycle" aria-label="Tema">◐</button>
+    <a href="#info" class="icon" aria-label="Amici, backup e informazioni">⋯</a>
+  </div>
+  <div id="searchrow"><input id="q" type="search" placeholder="Cerca produttore, vino, vitigno, nota…" autocomplete="off" enterkeyhint="search" aria-label="Cerca"></div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabs" aria-label="Sezioni">
+  <a href="#produttori" data-tab="produttori"><span class="ic" aria-hidden="true">🍷</span><span>Produttori</span></a>
+  <a href="#assaggi" data-tab="assaggi"><span class="ic" aria-hidden="true">📝</span><span>Assaggi<b id="cA"></b></span></a>
+  <a href="#acquisti" data-tab="acquisti"><span class="ic" aria-hidden="true">🛒</span><span>Acquisti<b id="cB"></b></span></a>
+</nav>
+
+<dialog id="dlg">
+  <form id="pform" novalidate>
+    <h2 id="dlgTitle">Nuovo prodotto</h2>
+    <p class="hint" id="dlgProd"></p>
+    <label>Nome del vino *<input name="n" autocomplete="off" required></label>
+    <div class="two">
+      <label>Annata<input name="y" inputmode="numeric" autocomplete="off" placeholder="es. 2022"></label>
+      <label>Prezzo €<input name="pr" inputmode="decimal" autocomplete="off" placeholder="es. 18"></label>
+    </div>
+    <label>Vitigni<input name="g" autocomplete="off"></label>
+    <div class="two">
+      <label>Colore<select name="co"><option value="">—</option><option value="bianco">Bianco</option><option value="rosso">Rosso</option><option value="rosato">Rosato</option><option value="orange">Orange</option></select></label>
+      <label>Stile<select name="st"><option value="">—</option><option value="fermo">Fermo</option><option value="frizzante">Frizzante</option><option value="metodo_classico">Metodo classico</option><option value="ancestrale">Ancestrale</option><option value="pet_nat">Pét-nat</option><option value="macerato">Macerato</option><option value="passito">Passito</option><option value="dolce">Dolce</option></select></label>
+    </div>
+    <div class="dact"><button type="button" class="ghost" data-act="dlg-cancel">Annulla</button><button type="submit" class="btn">Salva</button></div>
+  </form>
+</dialog>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(() => {
+'use strict';
+let D;
+try { D = JSON.parse(document.getElementById('data').textContent); }
+catch {
+  document.getElementById('view').innerHTML = '<p class="empty">Questo è il template, non la pagina finale.<br>Esegui <code>python3 tools/build.py</code> e apri <code>dist/&lt;anno&gt;/index.html</code>.</p>';
+  return;
+}
+const BUILD = '__BUILD__';
+// edition settings come from <year>/edition.json via tools/build.py
+const E = D.edition;
+const PFX = E.prefix; // storage/cache/share namespace: one per edition, so years never mix
+const KEY = PFX + '.taccuino.v1';
+const SHARE_APP = PFX + '-share';
+const FILES = 'ltt' + E.year;
+const $ = (s, r = document) => r.querySelector(s);
+const coll = new Intl.Collator('it', {sensitivity: 'base', numeric: true});
+const eur = new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'});
+const money = n => n == null || !isFinite(n) ? '—' : eur.format(n);
+const fmtIn = n => n == null ? '' : String(n).replace('.', ',');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/\s+/g, ' ').trim();
+const num = v => {
+  if (v == null) return null;
+  const s = String(v).replace(/[€\s]/g, '').replace(',', '.');
+  if (s === '') return null;
+  const n = Number(s);
+  return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+};
+const words = () => norm($('#q').value).split(' ').filter(Boolean);
+const matchAll = (text, ws) => ws.every(w => text.includes(w));
+const THEMES = [['auto', 'Automatico'], ['dark', 'Scuro'], ['light', 'Chiaro']];
+const darkMq = matchMedia('(prefers-color-scheme: dark)');
+let theme = (() => { try { const t = localStorage.getItem(PFX + '.theme'); return t === 'dark' || t === 'light' ? t : 'auto'; } catch { return 'auto'; } })();
+const LBL = {bianco: 'Bianco', rosso: 'Rosso', rosato: 'Rosato', orange: 'Orange', fermo: 'Fermo', frizzante: 'Frizzante', spumante: 'Spumante', metodo_classico: 'Metodo classico', ancestrale: 'Ancestrale', pet_nat: 'Pét-nat', rifermentato_in_bottiglia: 'Rifermentato', macerato: 'Macerato', passito: 'Passito', dolce: 'Dolce', fortificato: 'Fortificato'};
+const SEL_COLORS = ['bianco', 'orange', 'rosato', 'rosso'];
+const SEL_STYLES = ['fermo', 'frizzante', 'rifermentato_in_bottiglia', 'ancestrale', 'pet_nat', 'metodo_classico', 'spumante', 'macerato', 'passito', 'dolce', 'fortificato'];
+
+/* ---------- static data ---------- */
+const producers = D.producers.slice().sort((a, b) => coll.compare(a.n, b.n));
+const PM = new Map(producers.map(p => [p.id, p]));
+const baseWines = new Map(D.wines.map(w => [w.id, w]));
+const winesBy = new Map(producers.map(p => [p.id, []]));
+D.wines.forEach(w => winesBy.get(w.p)?.push(w));
+const regions = [...new Set(producers.map(p => p.r).filter(Boolean))].sort(coll.compare);
+
+const SECS = [
+  {k: 'vi', label: 'Vista', ph: 'Colore, riflessi, limpidezza, consistenza, perlage…'},
+  {k: 'na', label: 'Naso', ph: 'Intensità, famiglie aromatiche, evoluzione nel bicchiere, difetti…'},
+  {k: 'bo', label: 'Bocca', ph: 'Dolcezza, acidità, tannino, alcol, corpo, equilibrio…'},
+  {k: 'fi', label: 'Finale', ph: 'Persistenza, retrogusto, giudizio d’insieme, abbinamenti…'},
+];
+const CHIPS = {
+  vi: ['limpido', 'velato', 'torbido', 'brillante', 'consistente', 'perlage fine', 'perlage grossolano'],
+  na: ['intenso', 'delicato', 'fruttato', 'agrumi', 'frutta bianca', 'frutta gialla', 'frutti rossi', 'frutti neri', 'frutta secca', 'floreale', 'erbaceo', 'vegetale', 'speziato', 'balsamico', 'minerale', 'terroso', 'miele', 'crosta di pane', 'tostato', 'ossidativo', 'ridotto', 'volatile', 'brett', 'tappo'],
+  bo: ['secco', 'abboccato', 'dolce', 'fresco', 'acido', 'sapido', 'tannico', 'tannino fine', 'morbido', 'caldo', 'leggero', 'di corpo', 'equilibrato', 'frizzante', 'cremoso', 'amarognolo', 'astringente'],
+  fi: ['corto', 'medio', 'lungo', 'persistente', 'pulito', 'salino', 'amaricante', 'fruttato', 'da riassaggiare', 'da tavola', 'da invecchiamento'],
+};
+// affinamento: wine info (not a tasting note), so it never marks the wine as tasted
+const AF = {k: 'af', label: 'Affinamento', ph: 'Mesi, legno nuovo o usato, sui lieviti…'};
+const AF_CHIPS = ['acciaio', 'cemento', 'vetroresina', 'anfora', 'botte grande', 'tonneau', 'barrique', 'legno', 'bottiglia', 'sulle fecce'];
+// sheet hint: "Affinamento in legno: 12 mesi" lines (2026 research data words them "Sosta in acciaio: …")
+const afSheet = w => (w.c || []).filter(t => /^(Sosta|Affinamento) in /i.test(t) && !/:\s*(no)?\.?$/i.test(t)).map(t => t.replace(/\.$/, '')).join(' · ');
+// purchase status: '' | maybe | booked → paid → picked (picked implies paid)
+const BUY = {maybe: ['🤔', 'Forse'], booked: ['📝', 'Prenotato'], paid: ['💶', 'Pagato'], picked: ['📦', 'Ritirato']};
+const COMMITTED = ['booked', 'paid', 'picked'];
+const isCommitted = b => COMMITTED.includes(b);
+const VISTA_COLOR = {
+  bianco: ['verdolino', 'paglierino', 'dorato', 'ambrato'],
+  orange: ['dorato', 'ambrato', 'ramato', 'aranciato'],
+  rosato: ['buccia di cipolla', 'salmone', 'cerasuolo', 'corallo'],
+  rosso: ['porpora', 'rubino', 'granato', 'aranciato'],
+};
+const ALL_COLORS = [...new Set(Object.values(VISTA_COLOR).flat())];
+
+/* ---------- state (localStorage, no server) ---------- */
+const blank = () => ({v: 1, items: {}, custom: {}, prod: {}, friends: {}, me: '', budget: null, lastBackup: null, updated: null});
+const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const STR = (v, max = 2000) => typeof v === 'string' ? v.slice(0, max) : '';
+function sane(s) {
+  const b = blank();
+  if (!s || typeof s !== 'object') return b;
+  for (const k of ['items', 'custom', 'prod']) b[k] = obj(s[k]);
+  b.budget = num(s.budget); b.lastBackup = s.lastBackup || null; b.updated = s.updated || null;
+  b.me = STR(s.me, 40);
+  // old single "Comprato" status → Pagato
+  for (const it of Object.values(b.items)) if (it && it.b === 'bought') it.b = 'paid';
+  for (const [n, f] of Object.entries(obj(s.friends))) {
+    try { const d = sanitizeShare({...obj(f), app: SHARE_APP, n}); b.friends[d.n] = {ts: d.ts, items: d.items, custom: d.custom, prod: d.prod}; } catch {}
+  }
+  return b;
+}
+
+/* ---------- shared notes from friends: untrusted input, validated field by field ---------- */
+function cleanItem(x) {
+  x = obj(x); const o = {};
+  if (Number.isFinite(x.t) && x.t > 0) o.t = x.t;
+  if (Number.isInteger(x.r) && x.r >= 1 && x.r <= 5) o.r = x.r;
+  const pr = num(x.pr); if (pr != null) o.pr = pr;
+  const b = x.b === 'bought' ? 'paid' : x.b;
+  if (BUY[b]) { o.b = b; o.q = Math.min(999, Math.max(1, parseInt(x.q, 10) || 1)); const pp = num(x.pp); if (pp != null) o.pp = pp; }
+  if (SEL_COLORS.includes(x.co)) o.co = x.co;
+  if (SEL_STYLES.includes(x.st)) o.st = x.st;
+  for (const s of [...SECS, AF]) {
+    const v = obj(x[s.k]);
+    const c = Array.isArray(v.c) ? v.c.filter(t => typeof t === 'string').map(t => t.slice(0, 60)).slice(0, 40) : [];
+    const t = STR(v.x);
+    if (c.length || t) o[s.k] = {x: t, c};
+  }
+  return o;
+}
+function sanitizeShare(o) {
+  if (o && typeof o.app === 'string' && /^[a-z0-9]+-share$/.test(o.app) && o.app !== SHARE_APP) throw new Error('edition');
+  if (!o || typeof o !== 'object' || o.app !== SHARE_APP) throw new Error('formato');
+  const d = {n: STR(o.n, 40).trim() || 'Amico', ts: Number.isFinite(o.ts) ? o.ts : Date.now(), pid: PM.has(o.pid) ? o.pid : null, items: {}, custom: {}, prod: {}};
+  for (const [id, c0] of Object.entries(obj(o.custom))) {
+    const c = obj(c0), n = STR(c.n, 120).trim();
+    if (!PM.has(c.p) || !n || baseWines.has(id) || !/^c[0-9a-z]{1,20}$/.test(id)) continue;
+    const co = Array.isArray(c.co) && SEL_COLORS.includes(c.co[0]) ? [c.co[0]] : [];
+    const st = Array.isArray(c.st) && SEL_STYLES.includes(c.st[0]) ? [c.st[0]] : [];
+    d.custom[id] = {id, p: c.p, n, y: STR(c.y, 20), g: STR(c.g, 200), pr: num(c.pr), co, st};
+  }
+  for (const [id, x] of Object.entries(obj(o.items))) {
+    if (!baseWines.has(id) && !d.custom[id]) continue;
+    const it = cleanItem(x); if (Object.keys(it).length) d.items[id] = it;
+  }
+  for (const [p, v0] of Object.entries(obj(o.prod))) {
+    const v = obj(v0), stand = STR(v.stand, 20), note = STR(v.note);
+    if (PM.has(p) && (stand || note)) d.prod[p] = {stand, note};
+  }
+  return d;
+}
+let S;
+try { S = sane(JSON.parse(localStorage.getItem(KEY))); } catch { S = blank(); }
+
+function fill(it) {
+  it.t = it.t || 0; it.r = it.r || 0;
+  for (const s of [...SECS, AF]) {
+    if (!it[s.k] || typeof it[s.k] !== 'object') it[s.k] = {x: '', c: []};
+    it[s.k].x = it[s.k].x || ''; it[s.k].c = Array.isArray(it[s.k].c) ? it[s.k].c : [];
+  }
+  it.pr = it.pr ?? null; it.b = it.b || ''; it.q = Math.max(1, it.q || 1); it.pp = it.pp ?? null;
+  return it;
+}
+const getItem = id => S.items[id] ? fill(S.items[id]) : fill({});
+const mut = id => (S.items[id] = fill(S.items[id] || {}));
+
+let saveTimer = null, persistAsked = false, savedTimer = null;
+function save() {
+  clearTimeout(saveTimer); saveTimer = null;
+  S.updated = Date.now();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    const el = $('#saved'); el.classList.add('on'); clearTimeout(savedTimer); savedTimer = setTimeout(() => el.classList.remove('on'), 1200);
+  } catch (e) {
+    toast('⚠️ Salvataggio non riuscito. Esporta subito un backup (menu ⋯).', 6000);
+  }
+  if (!persistAsked) { persistAsked = true; navigator.storage?.persist?.().catch(() => {}); }
+}
+const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 350); };
+addEventListener('pagehide', () => { if (saveTimer) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) save(); });
+
+/* ---------- products ---------- */
+const product = id => baseWines.get(id) || (S.custom[id] ? {...S.custom[id], custom: true} : null);
+function productsOf(pid) {
+  const list = [...(winesBy.get(pid) || [])];
+  Object.values(S.custom).filter(c => c.p === pid).sort((a, b) => a.ts - b.ts).forEach(c => list.push({...c, custom: true}));
+  return list;
+}
+// colour/type: user choice (stored on the item for sheet wines, on the product for custom ones) wins over the sheet
+const effCo = w => { const v = S.items[w.id]?.co; return v ? [v] : (w.co || []); };
+const effSt = w => { const v = S.items[w.id]?.st; return v ? [v] : (w.st || []); };
+const curPrice = w => { const it = S.items[w.id]; return it && it.pr != null ? it.pr : (w.pr ?? null); };
+const unitPrice = (w, it) => isCommitted(it.b) && it.pp != null ? it.pp : curPrice(w);
+const lineTotal = (w, it) => { const u = unitPrice(w, it); return u == null ? null : u * it.q; };
+function prodStats(pid) {
+  let n = 0, t = 0, m = 0, b = 0, todo = 0;
+  for (const w of productsOf(pid)) {
+    n++; const it = S.items[w.id]; if (!it) continue;
+    if (it.t) t++; if (it.b === 'maybe') m++;
+    if (isCommitted(it.b)) { b++; if (it.b !== 'picked') todo++; }
+  }
+  return {n, t, m, b, todo};
+}
+function wineText(w) {
+  const it = S.items[w.id];
+  const notes = it ? [...SECS, AF].map(s => (it[s.k]?.x || '') + ' ' + (it[s.k]?.c || []).join(' ')).join(' ') : '';
+  return norm([w.n, w.y, w.g, effCo(w).map(v => LBL[v] || v).join(' '), effSt(w).map(v => LBL[v] || v).join(' '), notes].join(' '));
+}
+function purchases() {
+  return Object.entries(S.items).filter(([id, it]) => it.b && product(id)).map(([id, it]) => ({w: product(id), it: fill(it)}));
+}
+
+/* ---------- sharing: notes travel inside the link after "#", so they never reach the web host ---------- */
+const SHARE_MAX = 32000; // longer links go out as a file (messenger limits vary: test in your chat app)
+const b64u = {
+  enc: u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+  dec: str => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)),
+};
+const pipe = async (u8, ts) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ts)).arrayBuffer());
+async function packShare(o) {
+  const raw = new TextEncoder().encode(JSON.stringify(o));
+  if (typeof CompressionStream === 'function') { try { return 'z' + b64u.enc(await pipe(raw, new CompressionStream('deflate-raw'))); } catch {} }
+  return 'j' + b64u.enc(raw);
+}
+async function unpackShare(code) {
+  const k = code[0], u8 = b64u.dec(code.slice(1));
+  if (k === 'z' && typeof DecompressionStream !== 'function') throw new Error('browser');
+  const raw = k === 'z' ? await pipe(u8, new DecompressionStream('deflate-raw')) : k === 'j' ? u8 : null;
+  if (!raw || raw.length > 5e6) throw new Error('formato');
+  return sanitizeShare(JSON.parse(new TextDecoder().decode(raw)));
+}
+function compactItem(it) {
+  const o = {};
+  if (it.t) o.t = it.t; if (it.r) o.r = it.r; if (it.pr != null) o.pr = it.pr;
+  if (it.b) { o.b = it.b; o.q = it.q; if (it.pp != null && isCommitted(it.b)) o.pp = it.pp; }
+  if (it.co) o.co = it.co; if (it.st) o.st = it.st;
+  for (const s of [...SECS, AF]) { const v = it[s.k], x = v.x.trim(); if (x || v.c.length) o[s.k] = x ? {x, c: v.c} : {c: v.c}; }
+  return Object.keys(o).length ? o : null;
+}
+// everything of mine (optionally one producer only); budget and friends' notes stay private
+function buildShare(pid) {
+  const items = {}, custom = {}, prod = {};
+  for (const [id, it] of Object.entries(S.items)) {
+    const w = product(id); if (!w || (pid && w.p !== pid)) continue;
+    const c = compactItem(fill(it)); if (c) items[id] = c;
+  }
+  for (const [id, c] of Object.entries(S.custom)) if (!pid || c.p === pid) { const {ts, ...rest} = c; custom[id] = rest; }
+  for (const [p, v] of Object.entries(S.prod)) if ((!pid || p === pid) && (v.stand || v.note)) prod[p] = {stand: v.stand || '', note: v.note || ''};
+  return {app: SHARE_APP, v: 1, n: S.me, ts: Date.now(), pid: pid || null, items, custom, prod};
+}
+const friendItem = x => fill(JSON.parse(JSON.stringify(x)));
+const friendProduct = (f, id) => baseWines.get(id) || (f.custom[id] ? {...f.custom[id], custom: true} : null);
+const friendsOf = id => Object.entries(S.friends).filter(([, f]) => f.items[id]).map(([n, f]) => [n, friendItem(f.items[id])]);
+function friendLine(label, it) {
+  const np = notePreview(it), af = [...it.af.c, it.af.x.trim()].filter(Boolean).join(', ');
+  const price = isCommitted(it.b) && it.pp != null ? it.pp : it.pr;
+  const kind = [it.co, it.st].filter(Boolean).map(v => LBL[v] || v).join(' · ');
+  return `<div class="fl"><p><b>${label}</b>${it.r ? miniStars(it.r) : it.t ? '<span class="tick">✓ assaggiato</span>' : ''}${buyBadge(it)}${price != null ? `<span class="fp">${money(price)}</span>` : ''}</p>${kind ? `<small>${esc(kind)}</small>` : ''}${af ? `<small>Affinamento: ${esc(af)}</small>` : ''}${np ? `<small>${esc(np)}</small>` : ''}</div>`;
+}
+function friendBoxHTML(w) {
+  const list = friendsOf(w.id); if (!list.length) return '';
+  return `<div class="friends"><h4>👥 Amici</h4>${list.map(([n, it]) => friendLine(esc(n), it)).join('')}</div>`;
+}
+function saveFriend(d, name) {
+  const old = S.friends[name];
+  if (old && !d.pid && old.ts > d.ts && !confirm(`Hai già note di ${name} più recenti di queste. Sostituirle comunque?`)) return false;
+  let f;
+  if (d.pid && old) { // one producer only: replace just that producer's part
+    f = {ts: Math.max(old.ts, d.ts), items: {...old.items}, custom: {...old.custom}, prod: {...old.prod}};
+    for (const id of Object.keys(f.items)) if (friendProduct(f, id)?.p === d.pid) delete f.items[id];
+    for (const [id, c] of Object.entries(f.custom)) if (c.p === d.pid) delete f.custom[id];
+    delete f.prod[d.pid];
+    Object.assign(f.items, d.items); Object.assign(f.custom, d.custom); Object.assign(f.prod, d.prod);
+  } else f = {ts: d.ts, items: d.items, custom: d.custom, prod: d.prod};
+  S.friends[name] = f; save(); return true;
+}
+async function shareNotes(pid) {
+  if (!S.me) {
+    const n = (prompt('Il tuo nome (lo vedranno gli amici):', '') || '').trim().slice(0, 40);
+    if (!n) return; S.me = n; save();
+  }
+  const d = buildShare(pid);
+  if (!Object.keys(d.items).length && !Object.keys(d.custom).length && !Object.keys(d.prod).length) { toast('Ancora niente da condividere'); return; }
+  if (!/^https?:$/.test(location.protocol)) toast('Attenzione: il link funziona solo dalla versione pubblicata online', 4000);
+  const code = await packShare(d);
+  const url = location.href.split('#')[0] + '#s/' + code;
+  const what = pid ? PM.get(pid).n : 'tutte le mie note';
+  const text = `${S.me} ti manda le sue note di ${E.name} (${what}). Apri il link per vederle e salvarle nel tuo taccuino:`;
+  if (url.length > SHARE_MAX) {
+    const slug = norm(S.me).replace(/[^a-z0-9]+/g, '-') || 'amico';
+    if (await saveFile(`${FILES}-note-${slug}.json`, JSON.stringify(d), 'application/json'))
+      toast('Troppe note per un link: inviato come file. Chi lo riceve: ⋯ → Note degli amici → Apri file.', 6000);
+    return;
+  }
+  try {
+    if (navigator.share) await navigator.share({title: `Taccuino ${E.short}`, text, url});
+    else { await navigator.clipboard.writeText(text + '\n' + url); toast('Link copiato: incollalo nella chat'); }
+  } catch (err) {
+    if (err.name !== 'AbortError') { try { await navigator.clipboard.writeText(text + '\n' + url); toast('Link copiato: incollalo nella chat'); } catch { toast('Condivisione non disponibile'); } }
+  }
+}
+
+/* ---------- routing ---------- */
+const view = $('#view');
+let incoming = null; // shared notes being previewed: {code, status: loading|ok|error|old, data}
+let route = {name: 'produttori'}, openW = null, filter = 'all', region = '', fColor = '', fStyle = '', asSort = 'recent', inApp = false;
+const scrollMem = {};
+function parseHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const m = h.match(/^p\/([^/]+)(?:\/(.+))?$/);
+  if (m && PM.has(m[1])) return {name: 'producer', pid: m[1], wid: m[2] || null};
+  const sm = h.match(/^s(?:\/([A-Za-z0-9_-]+))?$/);
+  if (sm) return {name: 'share', code: sm[1] || null};
+  if (['assaggi', 'acquisti', 'info'].includes(h)) return {name: h};
+  return {name: 'produttori'};
+}
+function go() {
+  const prev = route;
+  if (prev.name !== 'producer') scrollMem[prev.name] = scrollY;
+  route = parseHash();
+  const samePage = prev.name === 'producer' && route.name === 'producer' && prev.pid === route.pid;
+  if (route.name === 'producer') openW = route.wid || (samePage ? openW : null);
+  if (route.name === 'share' && route.code && incoming?.code !== route.code) {
+    const code = route.code; incoming = {code, status: 'loading'};
+    unpackShare(code)
+      .then(data => { incoming = {code, status: 'ok', data}; })
+      .catch(e => { incoming = {code, status: ({browser: 'old', edition: 'edition'})[e.message] || 'error'}; })
+      .finally(() => { if (route.name === 'share') render(); });
+  }
+  render();
+  if (route.name === 'producer') {
+    if (route.wid) requestAnimationFrame(() => scrollToCard(route.wid, false));
+    else if (!samePage) scrollTo(0, 0);
+  } else scrollTo(0, scrollMem[route.name] || 0);
+}
+addEventListener('hashchange', () => { inApp = true; go(); });
+$('#back').addEventListener('click', () => { if (inApp && history.length > 1) history.back(); else location.hash = '#produttori'; });
+
+function render() {
+  const r = route;
+  document.body.dataset.view = r.name;
+  $('#back').hidden = r.name !== 'producer';
+  $('#title').textContent = r.name === 'producer' ? PM.get(r.pid).n : ({produttori: `Produttori · ${E.short}`, assaggi: 'I miei assaggi', acquisti: 'Acquisti', info: 'Amici, backup e info', share: 'Note condivise'})[r.name];
+  $('#searchrow').hidden = !['produttori', 'assaggi'].includes(r.name);
+  const tab = r.name === 'producer' ? 'produttori' : r.name;
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  view.innerHTML = ({produttori: rProduttori, producer: rProducer, assaggi: rAssaggi, acquisti: rAcquisti, info: rInfo, share: rShare})[r.name]();
+  view.querySelectorAll('textarea').forEach(autogrow);
+  updateCounts();
+  if (r.name === 'info') fillStorageInfo();
+}
+function updateCounts() {
+  let t = 0, b = 0;
+  for (const [id, it] of Object.entries(S.items)) { if (!product(id)) continue; if (it.t) t++; if (it.b) b++; }
+  $('#cA').textContent = t || ''; $('#cB').textContent = b || '';
+}
+function autogrow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function scrollToCard(id, smooth = true) { document.getElementById('w-' + id)?.scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'}); }
+
+/* ---------- view: producers list ---------- */
+const COLOR_ORDER = ['bianco', 'orange', 'rosato', 'rosso'];
+const STYLE_ORDER = ['fermo', 'frizzante', 'rifermentato_in_bottiglia', 'ancestrale', 'pet_nat', 'metodo_classico', 'spumante', 'macerato', 'passito', 'dolce', 'fortificato'];
+const typeOk = w => (!fColor || effCo(w).includes(fColor)) && (!fStyle || effSt(w).includes(fStyle));
+function typeCounts() {
+  const c = new Map(), s = new Map();
+  const all = [...D.wines, ...Object.values(S.custom)];
+  for (const w of all) {
+    for (const v of effCo(w)) c.set(v, (c.get(v) || 0) + 1);
+    for (const v of effSt(w)) s.set(v, (s.get(v) || 0) + 1);
+  }
+  const ord = (m, order) => [...m].sort((a, b) => ((order.indexOf(a[0]) + 1) || 99) - ((order.indexOf(b[0]) + 1) || 99));
+  // keep the current selection listed even if its last wine was deleted
+  if (fColor && !c.has(fColor)) c.set(fColor, 0);
+  if (fStyle && !s.has(fStyle)) s.set(fStyle, 0);
+  return {colors: ord(c, COLOR_ORDER), styles: ord(s, STYLE_ORDER)};
+}
+function rProduttori() {
+  const ws = words(); const rows = []; const typed = !!(fColor || fStyle);
+  for (const p of producers) {
+    if (region && p.r !== region) continue;
+    const st = prodStats(p.id);
+    if (filter === 'todo' && st.t > 0) continue;
+    if (filter === 'done' && st.t === 0) continue;
+    if (filter === 'buy' && st.m + st.b === 0) continue;
+    // wine type filters: a producer stays only if at least one of its wines matches both
+    const cand = typed ? productsOf(p.id).filter(typeOk) : productsOf(p.id);
+    if (typed && !cand.length) continue;
+    let hits = typed ? cand : [];
+    if (ws.length) {
+      const pr = S.prod[p.id] || {};
+      const pt = norm([p.n, p.l, p.r, pr.stand, pr.note].join(' '));
+      const list = cand.map(w => [w, wineText(w)]);
+      if (!matchAll(pt + ' ' + list.map(x => x[1]).join(' '), ws)) continue;
+      if (!matchAll(pt, ws)) hits = list.filter(x => matchAll(pt + ' ' + x[1], ws)).map(x => x[0]);
+    }
+    rows.push(prodRow(p, st, hits));
+  }
+  const f = [['all', 'Tutti'], ['todo', 'Da visitare'], ['done', 'Visitati'], ['buy', 'Con acquisti']];
+  const {colors, styles} = typeCounts();
+  const opt = (v, n, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(LBL[v] || v)} (${n})</option>`;
+  return `<div class="filters">
+    <div class="seg" role="group" aria-label="Filtro">${f.map(([v, l]) => `<button type="button" data-act="filter" data-v="${v}" aria-pressed="${filter === v}">${l}</button>`).join('')}</div>
+    <select data-g="region" aria-label="Regione"><option value="">Tutte le regioni</option>${regions.map(r => `<option ${r === region ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
+    <div class="two">
+      <select data-g="fcolor" aria-label="Colore del vino" class="${fColor ? 'set' : ''}"><option value="">Tutti i colori</option>${colors.map(([v, n]) => opt(v, n, fColor)).join('')}</select>
+      <select data-g="fstyle" aria-label="Tipo di vino" class="${fStyle ? 'set' : ''}"><option value="">Tutti i tipi</option>${styles.map(([v, n]) => opt(v, n, fStyle)).join('')}</select>
+    </div>
+    ${typed ? `<p class="hint">Colore e tipo filtrano solo i vini dove la scheda li dichiara (o li hai indicati tu): altri vini potrebbero corrispondere. <button type="button" class="mini" data-act="clear-type">Azzera</button></p>` : ''}
+  </div>
+  <p class="count">${rows.length} produttori</p>
+  ${rows.length ? `<div class="plist">${rows.join('')}</div>` : '<p class="empty">Nessun produttore con questi filtri.</p>'}`;
+}
+function prodRow(p, st, hits) {
+  const stand = S.prod[p.id]?.stand;
+  return `<a class="prow ${st.t ? 'visited' : ''}" href="#p/${p.id}">
+    <span class="pmain"><strong>${esc(p.n)}</strong><small>${esc([p.l, p.r].filter(Boolean).join(' · '))}${stand ? ` · <b>stand ${esc(stand)}</b>` : ''}</small>${hits.length ? `<small class="hits">↳ ${hits.slice(0, 3).map(w => esc(w.n)).join(', ')}${hits.length > 3 ? '…' : ''}</small>` : ''}</span>
+    <span class="pside">${st.m ? `<span class="badge maybe">🤔${st.m}</span>` : ''}${st.b ? `<span class="badge ${st.todo ? 'todo' : 'picked'}" title="${st.todo ? st.todo + ' da ritirare' : 'tutto ritirato'}">${st.todo ? '📦' + st.todo + '/' : '✅'}${st.b}</span>` : ''}<span class="prog">${st.t}/${st.n}</span></span>
+  </a>`;
+}
+
+/* ---------- view: producer + wine cards ---------- */
+function progText(st) {
+  return `<b>${st.t}</b> di ${st.n} assaggiati${st.m ? ` · <b>${st.m}</b> forse` : ''}${st.b ? ` · <b>${st.b}</b> acquistati` : ''}${st.todo ? ` (<b>${st.todo}</b> da ritirare)` : ''}`;
+}
+function rProducer() {
+  const p = PM.get(route.pid); const pr = S.prod[p.id] || {};
+  return `<section class="phead">
+    <p class="loc">${esc([p.l, p.r].filter(Boolean).join(' · '))}</p>
+    <h2>${esc(p.n)}</h2>
+    <p class="progline" id="progline">${progText(prodStats(p.id))}</p>
+    <div class="pfields">
+      <label>Stand<input data-pf="stand" value="${esc(pr.stand || '')}" placeholder="es. B12" autocomplete="off"></label>
+      <label>Note sul produttore<textarea data-pf="note" rows="1" placeholder="Persone, impressioni, spedizione, sconti…">${esc(pr.note || '')}</textarea></label>
+    </div>
+    ${friendProdHTML(p.id)}
+  </section>
+  <div class="wlist">${productsOf(p.id).map(cardHTML).join('')}</div>
+  <button type="button" class="ghost add" data-act="add" data-p="${p.id}">+ Aggiungi prodotto</button>
+  ${friendCustomHTML(p.id)}
+  <button type="button" class="ghost add share" data-act="share-prod" data-p="${p.id}">👥 Condividi le mie note su questo produttore</button>
+  ${p.k.length ? `<details class="cat"><summary>Vini citati nel catalogo (${p.k.length})</summary><p class="hint">Testo libero dalla scheda: può ripetere vini già elencati sopra.</p><ul>${p.k.map((t, i) => `<li><span>${esc(t)}</span><button type="button" class="mini" data-act="addcat" data-p="${p.id}" data-i="${i}">+ Aggiungi</button></li>`).join('')}</ul></details>` : ''}
+  ${p.c.length ? `<details class="cat"><summary>Scheda produttore</summary><ul>${p.c.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
+  ${p.u ? `<p class="src"><a href="${esc(p.u)}" target="_blank" rel="noopener">Scheda ufficiale su ${esc(E.site)} ↗</a></p>` : ''}`;
+}
+function friendProdHTML(pid) {
+  const rows = Object.entries(S.friends).filter(([, f]) => f.prod[pid]).map(([n, f]) => {
+    const v = f.prod[pid];
+    return `<p class="fprod">👥 <b>${esc(n)}</b>${v.stand ? ` · stand ${esc(v.stand)}` : ''}${v.note ? ` · ${esc(v.note)}` : ''}</p>`;
+  });
+  return rows.join('');
+}
+// wines a friend added by hand: read-only here, can be copied into my list
+function friendCustomHTML(pid) {
+  const rows = [];
+  for (const [n, f] of Object.entries(S.friends))
+    for (const c of Object.values(f.custom)) if (c.p === pid) {
+      const it = friendItem(f.items[c.id] || {});
+      rows.push(`<div class="brow"><span class="bname">${esc(c.n)} <small>${esc(c.y)}</small></span>${friendLine(esc(n), it)}
+        <div class="bact"><button type="button" class="mini" data-act="adopt" data-f="${esc(n)}" data-c="${esc(c.id)}">+ Aggiungi ai miei</button></div></div>`);
+    }
+  return rows.length ? `<details class="cat" open><summary>👥 Vini aggiunti dagli amici (${rows.length})</summary><div class="plist">${rows.join('')}</div></details>` : '';
+}
+const cardClass = (it, open) => `w${it.t ? ' is-tasted' : ''}${it.b ? ' is-' + it.b : ''}${open ? ' open' : ''}`;
+function cardHTML(w) {
+  const it = getItem(w.id); const open = openW === w.id;
+  return `<article class="${cardClass(it, open)}" data-id="${w.id}" id="w-${w.id}">${headHTML(w, it, open)}${open ? bodyHTML(w, it) : ''}</article>`;
+}
+function tagsHTML(w) {
+  const it = S.items[w.id] || {};
+  const mine = v => v ? ' user' : '';
+  return [...effCo(w).map(c => `<span class="tag c-${esc(c)}${mine(it.co)}">${esc(LBL[c] || c)}</span>`),
+    ...effSt(w).map(s => `<span class="tag${mine(it.st)}">${esc(LBL[s] || s)}</span>`),
+    ...(it.af?.c || []).map(a => `<span class="tag af">${esc(a)}</span>`),
+    w.custom ? '<span class="tag mine">aggiunto da te</span>' : '',
+    w.cat ? '<span class="tag">senza scheda</span>' : ''].join('');
+}
+const miniStars = r => `<span class="mstars" aria-label="${r} stelle su 5">${'★'.repeat(r)}<span class="off">${'★'.repeat(5 - r)}</span></span>`;
+const buyBadge = it => it.b === 'maybe' ? '<span class="badge maybe">🤔 Forse</span>'
+  : isCommitted(it.b) ? `<span class="badge ${it.b}" title="${BUY[it.b][1]}">${BUY[it.b][0]} ${it.q} bt</span>` : '';
+function headHTML(w, it, open) {
+  const p = curPrice(w); const tags = tagsHTML(w); const fc = friendsOf(w.id).length;
+  return `<button type="button" class="whead" data-act="toggle" aria-expanded="${open}">
+    <span class="wt"><span class="wn">${esc(w.n)}${w.y ? ` <span class="yr">${esc(w.y)}</span>` : ''}</span>${tags ? `<span class="tags">${tags}</span>` : ''}</span>
+    <span class="ws"><span class="wp ${it.pr != null ? 'edited' : ''}">${p != null ? money(p) : (w.praw && w.praw.length <= 14 ? esc(w.praw) : w.praw ? 'prezzo ?' : '—')}</span>${it.r ? miniStars(it.r) : it.t ? '<span class="tick">✓ assaggiato</span>' : ''}${buyBadge(it)}${fc ? `<span class="fcount" title="Note di amici">👥 ${fc}</span>` : ''}</span>
+  </button>`;
+}
+const starsHTML = r => [1, 2, 3, 4, 5].map(i => `<button type="button" class="star ${i <= r ? 'on' : ''}" data-act="rate" data-v="${i}" aria-label="${i} stell${i === 1 ? 'a' : 'e'}" aria-pressed="${i === r}">★</button>`).join('');
+function chipList(w, k, sel) {
+  let base = k === 'af' ? AF_CHIPS : CHIPS[k];
+  if (k === 'vi') {
+    const cols = effCo(w).flatMap(c => VISTA_COLOR[c] || []);
+    base = [...(cols.length ? cols : ALL_COLORS), ...base];
+  }
+  return [...new Set([...base, ...sel])];
+}
+function secHTML(w, it, s) {
+  const sel = it[s.k].c;
+  return `<fieldset class="sec"><legend>${s.label}</legend>
+    <div class="chips">${chipList(w, s.k, sel).map(c => { const on = sel.includes(c); return `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-act="chip" data-sec="${s.k}" data-v="${esc(c)}">${esc(c)}</button>`; }).join('')}</div>
+    ${s.k === 'af' && afSheet(w) ? `<p class="afhint">Scheda: ${esc(afSheet(w))}</p>` : ''}
+    <textarea rows="${s.k === 'af' ? 1 : 2}" data-f="${s.k}" placeholder="${esc(s.ph)}" aria-label="${s.label}: note">${esc(it[s.k].x)}</textarea>
+  </fieldset>`;
+}
+function bodyHTML(w, it) {
+  const base = w.pr ?? null;
+  const ref = base != null ? `Scheda: ${money(base)}` : (w.praw ? `Scheda: ${esc(w.praw)}` : 'Prezzo non in scheda');
+  return `<div class="wbody">
+    ${w.g || w.b ? `<p class="meta">${w.g ? `<span>🍇 ${esc(w.g)}</span>` : ''}${w.b ? `<span>🍾 ${esc(w.b)}</span>` : ''}</p>` : ''}
+    ${w.c && w.c.length ? `<details><summary>Scheda tecnica</summary><ul>${w.c.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
+    ${typeSelHTML(w)}
+    ${secHTML(w, it, AF)}
+    <div class="trow"><label class="chk"><input type="checkbox" data-f="t" ${it.t ? 'checked' : ''}> Assaggiato</label><div class="stars" data-stars role="group" aria-label="Voto">${starsHTML(it.r)}</div></div>
+    <label class="pricef"><span>Prezzo in fiera</span><span class="eur"><input type="text" inputmode="decimal" data-f="pr" value="${fmtIn(it.pr)}" placeholder="${base != null ? fmtIn(base) : '—'}" autocomplete="off" aria-label="Prezzo in fiera in euro"> €</span><small>${ref}${w.custom ? '' : ' · verifica allo stand'}</small></label>
+    ${SECS.map(s => secHTML(w, it, s)).join('')}
+    <div class="buy" data-buy>${buyHTML(w, it)}</div>
+    ${friendBoxHTML(w)}
+    ${w.custom ? `<div class="crow"><button type="button" class="ghost" data-act="edit">✎ Modifica</button><button type="button" class="ghost danger" data-act="del">Elimina</button></div>` : ''}
+    <button type="button" class="ghost close" data-act="toggle">Chiudi ▲</button>
+  </div>`;
+}
+function typeSelHTML(w) {
+  const it = S.items[w.id] || {};
+  const sel = (f, list, sheet, cur, label) => {
+    const first = w.custom ? '—' : sheet.length ? `Da scheda: ${sheet.map(v => LBL[v] || v).join(', ')}` : '— non indicato';
+    return `<label>${label}<select data-f="${f}" class="${cur ? 'set' : ''}"><option value="">${esc(first)}</option>${list.map(v => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(LBL[v] || v)}</option>`).join('')}</select></label>`;
+  };
+  const curCo = w.custom ? (w.co || [])[0] || '' : it.co || '';
+  const curSt = w.custom ? (w.st || [])[0] || '' : it.st || '';
+  return `<div class="two typesel">${sel('co', SEL_COLORS, w.co || [], curCo, 'Colore')}${sel('st', SEL_STYLES, w.st || [], curSt, 'Tipo')}</div>`;
+}
+function setType(id, f, v) {
+  if (S.custom[id]) S.custom[id][f] = v ? [v] : [];
+  else { const it = mut(id); it[f] = v || null; }
+}
+const subText = (w, it) => { const t = lineTotal(w, it); return t == null ? 'prezzo ?' : '= ' + money(t); };
+function qtyHTML(it) {
+  return `<div class="qty"><button type="button" data-act="qty" data-d="-1" aria-label="Una bottiglia in meno">−</button><output>${it.q}</output><button type="button" data-act="qty" data-d="1" aria-label="Una bottiglia in più">+</button><span>bt</span></div>`;
+}
+function priceInput(w, it) {
+  return isCommitted(it.b)
+    ? `<label class="paid">${it.b === 'booked' ? 'Concordato' : 'Pagato'} cad.<input type="text" inputmode="decimal" data-f="pp" value="${fmtIn(it.pp)}" placeholder="${fmtIn(curPrice(w)) || '€'}" autocomplete="off"> €</label>`
+    : `<label class="paid">Prezzo cad.<input type="text" inputmode="decimal" data-f="pr" value="${fmtIn(it.pr)}" placeholder="${fmtIn(w.pr ?? null) || '€'}" autocomplete="off"> €</label>`;
+}
+function buyHTML(w, it) {
+  const opts = [['', ['', '—']], ...Object.entries(BUY)];
+  let h = `<div class="buyseg" role="group" aria-label="Acquisto">${opts.map(([v, [i, l]]) => `<button type="button" data-act="buy" data-v="${v}" aria-pressed="${it.b === v}">${i ? `<i aria-hidden="true">${i}</i>` : ''}${l}</button>`).join('')}</div>`;
+  if (it.b) h += `<div class="buyrow">${qtyHTML(it)}${isCommitted(it.b) ? priceInput(w, it) : ''}<span class="sub" data-sub>${subText(w, it)}</span></div>`;
+  return h;
+}
+function refreshCardBits(id) {
+  const card = document.getElementById('w-' + id); if (!card) return;
+  const w = product(id), it = getItem(id), open = openW === id;
+  card.className = cardClass(it, open);
+  card.querySelector('.whead').outerHTML = headHTML(w, it, open);
+  const pl = $('#progline'); if (pl && route.pid) pl.innerHTML = progText(prodStats(route.pid));
+}
+function refreshSubs(id) {
+  const w = product(id), it = getItem(id);
+  document.querySelectorAll(`[data-id="${id}"] [data-sub]`).forEach(el => { el.textContent = subText(w, it); });
+}
+function markTasted(it, card) {
+  if (it.t) return;
+  it.t = Date.now();
+  const cb = card?.querySelector('input[data-f="t"]'); if (cb) cb.checked = true;
+  if (card) refreshCardBits(card.dataset.id);
+  updateCounts();
+}
+function toggleCard(id) {
+  const prev = openW; openW = prev === id ? null : id;
+  for (const x of [prev, id]) { const c = x && document.getElementById('w-' + x); if (c) c.outerHTML = cardHTML(product(x)); }
+  if (openW) { document.getElementById('w-' + openW).querySelectorAll('textarea').forEach(autogrow); scrollToCard(openW); }
+  else document.getElementById('w-' + id)?.scrollIntoView({block: 'nearest'});
+  route.wid = openW;
+  history.replaceState(null, '', `#p/${route.pid}${openW ? '/' + openW : ''}`);
+}
+
+/* ---------- view: tastings ---------- */
+const when = new Intl.DateTimeFormat('it-IT', {weekday: 'short', hour: '2-digit', minute: '2-digit'});
+function notePreview(it) {
+  return SECS.map(s => [...it[s.k].c, it[s.k].x.trim()].filter(Boolean).join(', ')).filter(Boolean).join(' · ');
+}
+function rAssaggi() {
+  const ws = words();
+  let list = Object.entries(S.items).filter(([id, it]) => it.t && product(id)).map(([id, it]) => ({w: product(id), it: fill(it)}));
+  if (ws.length) list = list.filter(({w}) => matchAll(norm(PM.get(w.p)?.n) + ' ' + wineText(w), ws));
+  const cmp = {
+    recent: (a, b) => b.it.t - a.it.t,
+    rating: (a, b) => b.it.r - a.it.r || b.it.t - a.it.t,
+    producer: (a, b) => coll.compare(PM.get(a.w.p).n, PM.get(b.w.p).n) || coll.compare(a.w.n, b.w.n),
+  }[asSort];
+  list.sort(cmp);
+  const sorts = [['recent', 'Più recenti'], ['rating', 'Voto'], ['producer', 'Produttore']];
+  const head = `<div class="lhead"><p>${list.length} assaggi</p><select data-g="assort" aria-label="Ordina">${sorts.map(([v, l]) => `<option value="${v}" ${asSort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
+  if (!list.length) return head + '<p class="empty">Nessun assaggio ancora.<br>Apri un produttore, tocca un vino e dagli le stelle.</p>';
+  return head + `<div class="plist">${list.map(({w, it}) => {
+    const np = notePreview(it); const p = curPrice(w);
+    return `<a class="arow" href="#p/${w.p}/${w.id}"><span class="am"><strong>${esc(w.n)}${w.y ? ` <span class="yr">${esc(w.y)}</span>` : ''}</strong><small>${esc(PM.get(w.p).n)} · ${when.format(it.t)}</small>${np ? `<small class="notes">${esc(np)}</small>` : ''}</span>
+      <span class="as">${it.r ? miniStars(it.r) : ''}${buyBadge(it)}<small>${p != null ? money(p) : ''}</small></span></a>`;
+  }).join('')}</div>
+  <button type="button" class="ghost add share" data-act="share-all">👥 Condividi le mie note con gli amici</button>`;
+}
+
+/* ---------- view: purchases ---------- */
+function totals() {
+  // b = committed (booked+paid+picked); due = booked, still to pay; pick = bottles not yet collected
+  const t = {b: 0, bq: 0, m: 0, mq: 0, due: 0, pick: 0, miss: 0};
+  for (const {w, it} of purchases()) {
+    const v = lineTotal(w, it); if (v == null) t.miss++;
+    if (isCommitted(it.b)) {
+      t.b += v || 0; t.bq += it.q;
+      if (it.b === 'booked') t.due += v || 0;
+      if (it.b !== 'picked') t.pick += it.q;
+    } else { t.m += v || 0; t.mq += it.q; }
+  }
+  return t;
+}
+function totalsHTML() {
+  const t = totals(); const bud = S.budget;
+  let bar = '';
+  if (bud) {
+    const pb = Math.min(100, t.b / bud * 100), pm = Math.min(100 - pb, t.m / bud * 100);
+    bar = `<div class="budgetbar" aria-hidden="true"><i class="bb" style="width:${pb}%"></i><i class="bm" style="width:${pm}%"></i></div><small>${t.b <= bud ? `Restano ${money(bud - t.b)} del budget` : `Budget superato di ${money(t.b - bud)}`}${t.m ? ` · con i “forse” ${money(bud - t.b - t.m)}` : ''}</small>`;
+  }
+  const bt = q => `${q} bottigli${q === 1 ? 'a' : 'e'}`;
+  return `<div class="tot b"><span>Acquistato</span><strong>${money(t.b)}</strong><small>${bt(t.bq)}</small>${t.due ? `<small>da pagare <b>${money(t.due)}</b></small>` : ''}${t.pick ? `<small>da ritirare <b>${bt(t.pick)}</b></small>` : ''}</div>
+    <div class="tot m"><span>Forse</span><strong>${money(t.m)}</strong><small>${bt(t.mq)}</small></div>
+    <div class="tot all"><span>Se confermi tutto</span><strong>${money(t.b + t.m)}</strong>${t.miss ? `<small>${t.miss} vini senza prezzo esclusi</small>` : ''}${bar}</div>`;
+}
+// per-status next steps in the purchases list: [status, label, class]
+const NEXT = {
+  maybe: [['booked', '📝 Prenota', 'ghost'], ['paid', '💶 Pagato', 'btn'], ['', 'Togli', 'ghost']],
+  booked: [['paid', '💶 Pagato', 'btn'], ['maybe', '↩ Forse', 'ghost']],
+  paid: [['picked', '📦 Ritirato', 'btn'], ['booked', '↩ Non pagato', 'ghost']],
+  picked: [['paid', '↩ Non ritirato', 'ghost']],
+};
+const GROUPS = [['maybe', '🤔 Da decidere'], ['booked', '📝 Prenotati · da pagare'], ['paid', '💶 Pagati · da ritirare'], ['picked', '📦 Ritirati']];
+function groupHTML(title, rows, kind) {
+  if (!rows.length) return '';
+  rows.sort((a, b) => coll.compare(PM.get(a.w.p).n, PM.get(b.w.p).n) || coll.compare(a.w.n, b.w.n));
+  let last = null, h = '';
+  for (const {w, it} of rows) {
+    if (w.p !== last) { last = w.p; const st = S.prod[w.p]?.stand; h += `<div class="gp">${esc(PM.get(w.p).n)}${st ? ` · stand ${esc(st)}` : ''}</div>`; }
+    h += `<div class="brow" data-id="${w.id}">
+      <a class="bname" href="#p/${w.p}/${w.id}">${esc(w.n)} <small>${esc(w.y)}</small></a>
+      <div class="bctl">${qtyHTML(it)}${priceInput(w, it)}<span class="sub" data-sub>${subText(w, it)}</span></div>
+      <div class="bact">${NEXT[kind].map(([v, l, cls]) => `<button type="button" class="${cls}" data-act="buy" data-v="${v}">${l}</button>`).join('')}</div>
+    </div>`;
+  }
+  return `<section class="group"><h3>${title} <small class="hint">(${rows.length})</small></h3><div class="plist">${h}</div></section>`;
+}
+function rAcquisti() {
+  const all = purchases();
+  return `<section class="totals" data-totals>${totalsHTML()}</section>
+    <label class="budget">Budget <input data-g="budget" inputmode="decimal" value="${fmtIn(S.budget)}" placeholder="facoltativo" autocomplete="off"> €</label>
+    ${all.length ? '' : '<p class="empty">Nessun acquisto segnato.<br>Nella scheda di un vino scegli 🤔 Forse, 📝 Prenotato, 💶 Pagato o 📦 Ritirato.</p>'}
+    ${GROUPS.map(([k, title]) => groupHTML(title, all.filter(x => x.it.b === k), k)).join('')}
+    ${all.length ? `<div class="actions"><button type="button" class="btn" data-act="share-text">Condividi elenco acquisti</button><button type="button" class="ghost" data-act="export-csv">Esporta CSV (Excel)</button></div>` : ''}`;
+}
+function refreshTotals() { const t = $('[data-totals]'); if (t) t.innerHTML = totalsHTML(); }
+
+/* ---------- view: info / backup ---------- */
+const dt = new Intl.DateTimeFormat('it-IT', {dateStyle: 'short', timeStyle: 'short'});
+function rShare() {
+  const s = incoming;
+  if (!s || s.status === 'loading') return '<p class="empty">Apro le note condivise…</p>';
+  if (s.status === 'old') return '<p class="empty">Questo browser è troppo vecchio per aprire il link.<br>Aggiorna iOS/Chrome o chiedi le note come file.</p>';
+  if (s.status === 'edition') return `<p class="empty">Queste note sono di un’altra edizione della fiera, non di ${esc(E.name)}.<br>Aprile dal taccuino di quell’anno (stesso sito, cartella dell’anno).</p>`;
+  if (s.status === 'error') return '<p class="empty">Link non valido o incompleto.<br>A volte le app di messaggi tagliano i link lunghi: chiedi di rimandarlo, o di mandarlo come file.</p>';
+  const d = s.data, byP = new Map();
+  for (const [id, x] of Object.entries(d.items)) {
+    const w = friendProduct(d, id); if (!byP.has(w.p)) byP.set(w.p, []);
+    byP.get(w.p).push([w, friendItem(x)]);
+  }
+  for (const p of Object.keys(d.prod)) if (!byP.has(p)) byP.set(p, []);
+  const pids = [...byP.keys()].sort((a, b) => coll.compare(PM.get(a).n, PM.get(b).n));
+  const its = Object.values(d.items), nT = its.filter(x => x.t).length, nB = its.filter(x => isCommitted(x.b)).length;
+  const old = S.friends[d.n];
+  const body = pids.map(p => {
+    const pr = d.prod[p];
+    const rows = byP.get(p).sort((a, b) => coll.compare(a[0].n, b[0].n)).map(([w, it]) => `<div class="brow">${friendLine(`${esc(w.n)}${w.y ? ` <small>${esc(w.y)}</small>` : ''}`, it)}</div>`).join('');
+    return `<div class="gp">${esc(PM.get(p).n)}${pr?.stand ? ` · stand ${esc(pr.stand)}` : ''}</div>${pr?.note ? `<p class="fprod pad">${esc(pr.note)}</p>` : ''}${rows}`;
+  }).join('');
+  return `<section class="box"><h3>Note di ${esc(d.n)}</h3>
+      <p class="hint">${d.pid ? esc(PM.get(d.pid).n) : 'Tutte le note'} · ${dt.format(d.ts)} · ${nT} assaggi · ${nB} acquisti</p>
+      ${old ? `<p class="hint">Hai già note di ${esc(d.n)} del ${dt.format(old.ts)}: ${d.pid ? 'aggiorno solo questo produttore' : 'le sostituisco con queste'}.</p>` : ''}
+      <label class="budget">Salva come <input data-g="fname" value="${esc(d.n)}" maxlength="40" autocomplete="off"></label>
+      <div class="actions"><button type="button" class="btn" data-act="friend-save">Salva nel mio taccuino</button><button type="button" class="ghost" data-act="friend-cancel">Annulla</button></div>
+      <p class="hint">Restano separate dalle tue: le vedi nel riquadro “👥 Amici” di ogni vino.</p>
+      ${s.code ? `<p class="hint">Usi il taccuino dalla schermata Home? Questa pagina potrebbe essersi aperta nel browser, che ha dati separati: <button type="button" class="mini" data-act="copy-share">Copia link</button> e incollalo nell’app (⋯ → Note degli amici).</p>` : ''}
+    </section>
+    ${body ? `<div class="plist">${body}</div>` : '<p class="empty">Nessuna nota in questo invio.</p>'}`;
+}
+function friendsBoxHTML() {
+  const fr = Object.entries(S.friends).sort((a, b) => coll.compare(a[0], b[0]));
+  return `<div class="box"><h3>Note degli amici</h3>
+      <label class="budget">Il tuo nome <input data-g="me" value="${esc(S.me)}" maxlength="40" placeholder="lo vedono gli amici" autocomplete="off"></label>
+      <div class="actions"><button type="button" class="btn" data-act="share-all">👥 Condividi tutte le mie note</button></div>
+      <p class="hint">Il link contiene assaggi, voti, note, affinamento, prezzi, acquisti, stand e note sui produttori (non il budget). Nessun server: chi lo apre salva una copia sul suo telefono. In gruppo: ognuno manda il suo link nella chat; rimandalo quando aggiorni le note.</p>
+      <div class="paste"><input data-g="paste" placeholder="Incolla qui il link di un amico" autocomplete="off" aria-label="Link di un amico"><button type="button" class="ghost" data-act="paste-open">Apri</button></div>
+      <div class="actions"><button type="button" class="ghost" data-act="import-json">Apri file di un amico…</button></div>
+      ${fr.length ? `<ul class="flist">${fr.map(([n, f]) => `<li><span><b>${esc(n)}</b><small>${Object.keys(f.items).length} vini · ${dt.format(f.ts)}</small></span><button type="button" class="mini" data-act="friend-del" data-n="${esc(n)}">Elimina</button></li>`).join('')}</ul>` : '<p class="hint">Nessuna nota di amici salvata.</p>'}
+    </div>`;
+}
+function rInfo() {
+  const nT = Object.values(S.items).filter(i => i.t).length, nC = Object.keys(S.custom).length;
+  return `${friendsBoxHTML()}<div class="box"><h3>Backup</h3>
+      <p>I dati restano solo in questo browser (nessun server). Esporta un backup ogni tanto e prima di cambiare telefono o browser.</p>
+      <p class="hint">${nT} assaggi · ${nC} prodotti aggiunti · ultimo backup: ${S.lastBackup ? dt.format(S.lastBackup) : 'mai'}</p>
+      <div class="actions"><button type="button" class="btn" data-act="export-json">Esporta backup (JSON)</button><button type="button" class="ghost" data-act="import-json">Importa backup…</button><button type="button" class="ghost" data-act="export-csv">Esporta acquisti CSV</button></div>
+      <p class="hint" id="persist"></p></div>
+    <div class="box"><h3>Tema</h3>
+      <div class="seg" role="group" aria-label="Tema">${THEMES.map(([v, l]) => `<button type="button" data-act="theme" data-v="${v}" aria-pressed="${theme === v}">${l}</button>`).join('')}</div>
+      <p class="hint">Automatico segue l’impostazione del telefono. Il pulsante in alto cambia tema al volo.</p></div>
+    <div class="box"><h3>Usarlo in fiera</h3>
+      <p><b>iPhone:</b> Safari → Condividi → “Aggiungi alla schermata Home”. <b>Android:</b> Chrome → ⋮ → “Installa app”.</p>
+      <p>Dopo la prima apertura online funziona anche senza rete. Da app installata Safari non cancella i dati dopo 7 giorni di inattività.</p></div>
+    <div class="box"><h3>${esc(E.name)}</h3>
+      <p>${esc((D.event.dates || []).join(' e '))} · ${esc(D.event.venue || '')}</p>
+      <p>${producers.length} vignaioli, ${D.wines.length} vini dalle schede ufficiali. I prezzi sono quelli delle schede produttore, <b>non un listino fiera</b>: annate e disponibilità possono cambiare, verifica allo stand e correggi il prezzo nella scheda del vino.</p>
+      <p><a href="${esc(D.event.url || '')}" target="_blank" rel="noopener">Sito della fiera ↗</a></p>
+      <p class="hint">Dati da ${esc(E.site)} (<a href="${esc(E.licenseUrl)}" target="_blank" rel="noopener">${esc(E.license)}</a>).${E.repo ? ` <a href="${esc(E.repo)}" target="_blank" rel="noopener">Codice sorgente</a>.` : ''} Versione ${BUILD}.</p></div>
+    <div class="box"><h3>Zona pericolosa</h3><div class="actions"><button type="button" class="ghost danger" data-act="reset">Cancella tutti i miei dati</button></div></div>`;
+}
+async function fillStorageInfo() {
+  const el = $('#persist'); if (!el || !navigator.storage?.persisted) return;
+  try { el.textContent = (await navigator.storage.persisted()) ? 'Archiviazione persistente attiva.' : 'Archiviazione non persistente: il browser potrebbe liberare spazio. Fai backup.'; } catch {}
+}
+
+/* ---------- files ---------- */
+const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+async function saveFile(name, text, type) {
+  const blob = new Blob([text], {type});
+  try {
+    const file = new File([blob], name, {type});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: name}); return true; }
+  } catch (e) { if (e.name === 'AbortError') return false; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  return true;
+}
+function csv() {
+  const q = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const n = v => v == null ? '' : String(Math.round(v * 100) / 100).replace('.', ',');
+  const rows = [['Stato', 'Produttore', 'Stand', 'Vino', 'Annata', 'Affinamento', 'Bottiglie', 'Prezzo cad. €', 'Totale €', 'Voto']];
+  for (const {w, it} of purchases().sort((a, b) => coll.compare(PM.get(a.w.p).n, PM.get(b.w.p).n)))
+    rows.push([BUY[it.b]?.[1] || it.b, PM.get(w.p).n, S.prod[w.p]?.stand || '', w.n, w.y, [...it.af.c, it.af.x.trim()].filter(Boolean).join(', '), it.q, n(unitPrice(w, it)), n(lineTotal(w, it)), it.r || '']);
+  return '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n');
+}
+function shareText() {
+  const lines = [`${E.name} · acquisti`];
+  for (const [kind, title] of [...GROUPS.slice(1), GROUPS[0]]) {
+    const rows = purchases().filter(x => x.it.b === kind); if (!rows.length) continue;
+    lines.push('', title);
+    for (const {w, it} of rows) { const t = lineTotal(w, it); lines.push(`• ${PM.get(w.p).n} – ${w.n}${w.y ? ' ' + w.y : ''} ×${it.q}${t != null ? ' = ' + money(t) : ''}`); }
+  }
+  const t = totals(); lines.push('', `Acquistato ${money(t.b)}${t.due ? ` (da pagare ${money(t.due)})` : ''} · Forse ${money(t.m)}`);
+  return lines.join('\n');
+}
+
+/* ---------- custom product dialog ---------- */
+const dlg = $('#dlg'), form = $('#pform');
+function openProductDialog(c) {
+  form.reset();
+  dlg.dataset.id = c.id || ''; dlg.dataset.p = c.p;
+  $('#dlgTitle').textContent = c.id ? 'Modifica prodotto' : 'Nuovo prodotto';
+  $('#dlgProd').textContent = PM.get(c.p).n;
+  form.n.value = c.n || ''; form.y.value = c.y || ''; form.g.value = c.g || '';
+  form.pr.value = fmtIn(c.pr ?? null); form.co.value = (c.co || [])[0] || ''; form.st.value = (c.st || [])[0] || '';
+  dlg.showModal();
+  if (!c.n) setTimeout(() => form.n.focus(), 50);
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const n = form.n.value.trim();
+  if (!n) { form.n.focus(); toast('Inserisci il nome del vino'); return; }
+  const id = dlg.dataset.id || 'c' + Date.now().toString(36);
+  const old = S.custom[id];
+  S.custom[id] = {id, p: dlg.dataset.p, n, y: form.y.value.trim(), g: form.g.value.trim(), pr: num(form.pr.value),
+    co: form.co.value ? [form.co.value] : [], st: form.st.value ? [form.st.value] : [], ts: old?.ts || Date.now()};
+  dlg.close(); save();
+  openW = id; route.wid = id;
+  history.replaceState(null, '', `#p/${route.pid}/${id}`);
+  render(); requestAnimationFrame(() => scrollToCard(id));
+  toast(old ? 'Prodotto aggiornato' : 'Prodotto aggiunto');
+});
+
+/* ---------- events ---------- */
+let toastTimer;
+function toast(msg, ms = 2200) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), ms); }
+
+function afterBuyChange(id) {
+  if (route.name === 'producer') {
+    const card = document.getElementById('w-' + id);
+    const box = card?.querySelector('[data-buy]'); if (box) box.innerHTML = buyHTML(product(id), getItem(id));
+    refreshCardBits(id);
+  } else render();
+  updateCounts(); saveSoon();
+}
+
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const holder = a.closest('[data-id]'); const id = holder?.dataset.id; const act = a.dataset.act;
+  switch (act) {
+    case 'toggle': toggleCard(id); break;
+    case 'rate': {
+      const it = mut(id), v = +a.dataset.v; it.r = it.r === v ? 0 : v;
+      if (it.r) markTasted(it, holder);
+      holder.querySelector('[data-stars]').innerHTML = starsHTML(it.r);
+      refreshCardBits(id); saveSoon(); break;
+    }
+    case 'chip': {
+      const it = mut(id), sec = it[a.dataset.sec], v = a.dataset.v, i = sec.c.indexOf(v);
+      if (i >= 0) sec.c.splice(i, 1); else sec.c.push(v);
+      a.classList.toggle('on', i < 0); a.setAttribute('aria-pressed', String(i < 0));
+      if (a.dataset.sec === 'af') refreshCardBits(id); else markTasted(it, holder);
+      saveSoon(); break;
+    }
+    case 'buy': {
+      const it = mut(id), v = a.dataset.v, w = product(id);
+      if (isCommitted(v) && it.pp == null) it.pp = curPrice(w);
+      it.b = v; afterBuyChange(id);
+      if (BUY[v] && route.name === 'acquisti') toast(`${BUY[v][0]} ${BUY[v][1]}`, 1200);
+      break;
+    }
+    case 'qty': {
+      const it = mut(id); it.q = Math.max(1, it.q + +a.dataset.d);
+      a.parentElement.querySelector('output').textContent = it.q;
+      refreshSubs(id); refreshCardBits(id); refreshTotals(); saveSoon(); break;
+    }
+    case 'filter': filter = a.dataset.v; render(); break;
+    case 'theme': setTheme(a.dataset.v); break;
+    case 'theme-cycle': {
+      const order = ['auto', 'dark', 'light'];
+      setTheme(order[(order.indexOf(theme) + 1) % order.length]);
+      toast('Tema: ' + THEMES.find(t => t[0] === theme)[1], 1200); break;
+    }
+    case 'clear-type': fColor = ''; fStyle = ''; render(); break;
+    case 'add': openProductDialog({p: a.dataset.p}); break;
+    case 'addcat': { const p = PM.get(a.dataset.p); openProductDialog({p: p.id, n: p.k[+a.dataset.i].replace(/\s*\(.*$/, '').trim(), g: (p.k[+a.dataset.i].match(/\(([^)]*)\)/) || [])[1] || ''}); break; }
+    case 'edit': openProductDialog(S.custom[id]); break;
+    case 'del': {
+      const c = S.custom[id];
+      if (!confirm(`Eliminare “${c.n}” con note e acquisto?`)) return;
+      delete S.custom[id]; delete S.items[id]; openW = null; save(); render(); toast('Prodotto eliminato'); break;
+    }
+    case 'dlg-cancel': dlg.close(); break;
+    case 'export-json': {
+      S.lastBackup = Date.now(); save();
+      const ok = await saveFile(`${FILES}-taccuino-${stamp()}.json`, JSON.stringify({...S, app: PFX + '-taccuino', build: BUILD}, null, 1), 'application/json');
+      if (ok) toast('Backup esportato'); if (route.name === 'info') render(); break;
+    }
+    case 'import-json': $('#importFile').click(); break;
+    case 'export-csv': if (await saveFile(`${FILES}-acquisti-${stamp()}.csv`, csv(), 'text/csv')) toast('CSV esportato'); break;
+    case 'share-text': {
+      const text = shareText();
+      try {
+        if (navigator.share) await navigator.share({text});
+        else { await navigator.clipboard.writeText(text); toast('Elenco copiato negli appunti'); }
+      } catch (err) { if (err.name !== 'AbortError') { try { await navigator.clipboard.writeText(text); toast('Elenco copiato negli appunti'); } catch { toast('Condivisione non disponibile'); } } }
+      break;
+    }
+    case 'share-all': await shareNotes(null); if (route.name === 'info') render(); break;
+    case 'share-prod': await shareNotes(a.dataset.p); break;
+    case 'friend-save': {
+      const d = incoming?.data; if (!d) return;
+      const name = ($('[data-g="fname"]')?.value || '').trim().slice(0, 40) || d.n;
+      if (!saveFriend(d, name)) return;
+      incoming = null;
+      history.replaceState(null, '', d.pid ? `#p/${d.pid}` : '#produttori'); go();
+      toast(`Note di ${name} salvate 👥`); break;
+    }
+    case 'friend-cancel': incoming = null; history.replaceState(null, '', '#produttori'); go(); break;
+    case 'copy-share':
+      try { await navigator.clipboard.writeText(location.href); toast('Link copiato'); } catch { toast('Copia non riuscita: tieni premuto sul link nella chat e copialo da lì', 4000); }
+      break;
+    case 'paste-open': {
+      const v = ($('[data-g="paste"]')?.value || '').trim();
+      const m = v.match(/#s\/([A-Za-z0-9_-]+)/) || v.match(/^([zj][A-Za-z0-9_-]{8,})$/);
+      if (!m) { toast('Non sembra un link di note condivise', 3000); return; }
+      location.hash = '#s/' + m[1]; break;
+    }
+    case 'friend-del': {
+      const n = a.dataset.n;
+      if (!confirm(`Eliminare le note di ${n} da questo dispositivo?`)) return;
+      delete S.friends[n]; save(); render(); toast('Note eliminate'); break;
+    }
+    case 'adopt': {
+      const c = S.friends[a.dataset.f]?.custom[a.dataset.c]; if (!c) return;
+      openProductDialog({p: c.p, n: c.n, y: c.y, g: c.g, pr: c.pr, co: c.co, st: c.st}); break;
+    }
+    case 'reset':
+      if (!confirm('Cancellare TUTTI assaggi, note, prezzi e acquisti da questo dispositivo?')) return;
+      if (!confirm('Sicuro? Senza backup non si recuperano.')) return;
+      S = blank(); save(); render(); toast('Dati cancellati'); break;
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { clearTimeout(t._d); t._d = setTimeout(render, 120); return; }
+  if (t.dataset.f && !['t', 'co', 'st'].includes(t.dataset.f)) {
+    const holder = t.closest('[data-id]'); const id = holder.dataset.id; const it = mut(id); const f = t.dataset.f;
+    if (f === 'pr') {
+      it.pr = num(t.value);
+      if (route.name === 'producer') refreshCardBits(id);
+      refreshSubs(id); refreshTotals();
+    } else if (f === 'pp') {
+      it.pp = num(t.value); refreshSubs(id); refreshTotals();
+    } else {
+      it[f].x = t.value; autogrow(t);
+      if (t.value.trim() && f !== 'af') markTasted(it, holder);
+    }
+    saveSoon(); return;
+  }
+  if (t.dataset.pf && route.pid) {
+    (S.prod[route.pid] ||= {})[t.dataset.pf] = t.value;
+    if (t.tagName === 'TEXTAREA') autogrow(t);
+    saveSoon(); return;
+  }
+  if (t.dataset.g === 'budget') { S.budget = num(t.value); refreshTotals(); saveSoon(); }
+  if (t.dataset.g === 'me') { S.me = t.value.trim().slice(0, 40); saveSoon(); }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.f === 'co' || t.dataset.f === 'st') {
+    const holder = t.closest('[data-id]'); const id = holder.dataset.id;
+    setType(id, t.dataset.f, t.value);
+    t.classList.toggle('set', !!t.value);
+    if (t.dataset.f === 'co') {
+      // colour drives the Vista colour chips: re-render that section only
+      const w = product(id), it = getItem(id), vi = holder.querySelector('textarea[data-f="vi"]')?.closest('.sec');
+      if (vi) { vi.outerHTML = secHTML(w, it, SECS[0]); holder.querySelectorAll('textarea').forEach(autogrow); }
+    }
+    refreshCardBits(id); saveSoon();
+  } else if (t.dataset.f === 't') {
+    const holder = t.closest('[data-id]'); const it = mut(holder.dataset.id);
+    it.t = t.checked ? (it.t || Date.now()) : 0;
+    refreshCardBits(holder.dataset.id); updateCounts(); saveSoon();
+  } else if (t.dataset.g === 'region') { region = t.value; render(); }
+  else if (t.dataset.g === 'fcolor') { fColor = t.value; render(); }
+  else if (t.dataset.g === 'fstyle') { fStyle = t.value; render(); }
+  else if (t.dataset.g === 'assort') { asSort = t.value; render(); }
+  else if (t.id === 'importFile' && t.files[0]) {
+    const file = t.files[0]; t.value = '';
+    file.text().then(txt => {
+      const o = JSON.parse(txt);
+      if (o && o.app === SHARE_APP) { // a friend's notes, sent as a file: preview, never replace my data
+        incoming = {code: null, status: 'ok', data: sanitizeShare(o)};
+        if (route.name === 'share') render(); else location.hash = '#s';
+        return;
+      }
+      if (!o || o.v !== 1 || typeof o.items !== 'object') throw new Error('formato');
+      if (!confirm('Sostituire i dati attuali con quelli del backup?')) return;
+      S = sane(o); save(); render(); toast('Backup importato');
+    }).catch(() => toast('File non valido: serve un backup JSON di questo taccuino o un file di note condivise', 4000));
+  }
+});
+
+/* ---------- theme ---------- */
+function applyTheme() {
+  const root = document.documentElement;
+  if (theme === 'auto') delete root.dataset.theme; else root.dataset.theme = theme;
+  const dark = theme === 'dark' || (theme === 'auto' && darkMq.matches);
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#16110e' : '#f7f2e9';
+  const btn = $('#themeBtn');
+  btn.textContent = {auto: '◐', dark: '☾', light: '☀'}[theme];
+  btn.setAttribute('aria-label', 'Tema: ' + THEMES.find(t => t[0] === theme)[1] + ' (tocca per cambiare)');
+}
+function setTheme(t) {
+  theme = t;
+  try { if (t === 'auto') localStorage.removeItem(PFX + '.theme'); else localStorage.setItem(PFX + '.theme', t); } catch {}
+  applyTheme();
+  if (route.name === 'info') render();
+}
+darkMq.addEventListener?.('change', applyTheme);
+applyTheme();
+
+/* ---------- connectivity & offline ---------- */
+const net = () => { $('#net').hidden = navigator.onLine; };
+addEventListener('online', net); addEventListener('offline', net); net();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+go();
+})();
+</script>
+</body>
+</html>

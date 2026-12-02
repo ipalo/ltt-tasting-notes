@@ -1,0 +1,12 @@
+# build output (published by the GitHub Action)
+dist/
+
+# scraper page cache and generated icons
+.cache/
+
+# local research material and saved copies of third-party web pages: never publish
+archive/
+
+.DS_Store
+__pycache__/
+*.pyc

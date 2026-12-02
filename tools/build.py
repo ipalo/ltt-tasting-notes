@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Build the tasting notebook for every edition (or the ones given) into dist/.
 
 Usage:
@@ -12,6 +13,7 @@ Output:
 
 Standard library only. Set REPO_URL (or run inside GitHub Actions) to show a source-code link in the app.
 """
+import base64
 import html
 import json
 import os
@@ -94,9 +96,24 @@ def slim(ed, data):
     }
 
 
+ICON_COLORS = ((33, 36, 42), (233, 197, 113), (169, 179, 155))
+
+
+def fonts():
+    """@font-face rules with the app/fonts/*.woff2 files inlined: offline-safe, no third-party requests."""
+    rules = []
+    for f in sorted((APP / "fonts").glob("*.woff2")):
+        style = "italic" if "Italic" in f.stem else "normal"
+        weight = 700 if "Bold" in f.stem else 400
+        b64 = base64.b64encode(f.read_bytes()).decode()
+        rules.append(f"@font-face{{font-family:\"Old Standard TT\";font-style:{style};font-weight:{weight};font-display:swap;"
+                     f"src:url(data:font/woff2;base64,{b64}) format(\"woff2\")}}")
+    return "\n".join(rules)
+
+
 def png(size, path):
-    """Tiny dependency-free PNG: wine-red rounded square with a cream bunch of grapes."""
-    bg, fg, leaf = (116, 44, 60), (247, 242, 233), (65, 83, 67)
+    """Tiny dependency-free PNG: charcoal rounded square with an ochre bunch of grapes and a sage leaf."""
+    bg, fg, leaf = ICON_COLORS
     s = size
     r_corner = s * 0.22
     grapes = [(0.5, 0.40), (0.38, 0.40), (0.62, 0.40), (0.44, 0.53), (0.56, 0.53), (0.5, 0.66)]
@@ -129,7 +146,8 @@ def png(size, path):
 
 
 def icons(out):
-    cache = ROOT / ".cache" / "icons"
+    # colours in the cache path, so a palette change regenerates the icons
+    cache = ROOT / ".cache" / "icons" / "-".join("%02x%02x%02x" % c for c in ICON_COLORS)
     cache.mkdir(parents=True, exist_ok=True)
     for size in (180, 192, 512):
         c = cache / f"icon-{size}.png"
@@ -146,7 +164,7 @@ def build(year, version):
     payload = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sub = {"__PREFIX__": ed["storage_prefix"], "__BUILD__": version,
            "__SHORT__": html.escape(ed["short_name"]), "__NAME__": html.escape(ed["name"])}
-    page = (APP / "index.template.html").read_text(encoding="utf-8").replace("__DATA__", payload)
+    page = (APP / "index.template.html").read_text(encoding="utf-8").replace("/*__FONTS__*/", fonts()).replace("__DATA__", payload)
     for k, v in sub.items():
         page = page.replace(k, v)
     (out / "index.html").write_text(page, encoding="utf-8")

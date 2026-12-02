@@ -13,7 +13,7 @@ These data files are shared under the same licence, **CC BY-NC-SA 3.0 IT**:
   are the ones on the producer sheets, not a fair price list.
 - **Not included:** contact details and personal names (addresses, phone numbers, e-mail addresses,
   owners, staff). The scraper discards them on purpose.
-- **Non-commercial:** you may not use the data for commercial purposes. The MIT licence of the code
+- **Non-commercial:** you may not use the data for commercial purposes. The AGPL licence of the code
   does not extend to the data.
 
 This project is not affiliated with or endorsed by La Terra Trema.

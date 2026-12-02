@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Sanity checks on dist/ after tools/build.py: placeholders filled, data parses, app script compiles.
 
 Usage: python3 tools/check.py   (uses `node --check` for the script when Node is installed)

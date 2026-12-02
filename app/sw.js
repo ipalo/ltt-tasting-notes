@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Offline cache for the tasting notebook. Network-first for the page so
 // updates arrive when online; cache fallback when the fair hall has no signal.
 const PREFIX = '__PREFIX__-';

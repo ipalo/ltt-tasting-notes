@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Scrape producers and wines of one edition from the official La Terra Trema website.
 
 Usage:

@@ -15,7 +15,7 @@ The interface is in Italian.
 ## Layout
 
 ```
-app/                    the app (single template, service worker, manifest), shared by all editions
+app/                    the app (single template, service worker, manifest, fonts), shared by all editions
 tools/build.py          builds every edition into dist/
 tools/scrape.py         scrapes producers and wines of one edition from laterratrema.org
 tools/check.py          sanity checks on dist/ (also run in CI)
@@ -104,5 +104,20 @@ old service worker. Home Screen installs keep working through the redirect. Rein
 
 ## Licence
 
-Code: [MIT](LICENSE). Producer and wine data: CC BY-NC-SA 3.0 IT from laterratrema.org, see
-[DATA-LICENSE.md](DATA-LICENSE.md). This project is not affiliated with La Terra Trema.
+Copyright (C) 2026 The LTT Taccuino contributors.
+
+**Code** (`app/`, `tools/`, `.github/`): [GNU Affero General Public License v3.0 or later](LICENSE)
+(`AGPL-3.0-or-later`). You can use, change and redistribute it, as long as your changes stay under the same
+licence. If you host a modified version, you must offer its users the corresponding source code. The app's
+⋯ page links to the source when `REPO_URL` is set at build time (CI sets it automatically).
+
+**Producer and wine data** (`<year>/data.json`): CC BY-NC-SA 3.0 IT from laterratrema.org, see
+[DATA-LICENSE.md](DATA-LICENSE.md). It is not covered by the AGPL, and its non-commercial terms also apply to
+the built pages in `dist/`, which embed it. This project is not affiliated with La Terra Trema.
+
+Font: [Old Standard TT](https://github.com/google/fonts/tree/main/ofl/oldstandardtt) by The Old Standard
+Project Authors, SIL Open Font License 1.1 ([app/fonts/OFL.txt](app/fonts/OFL.txt)). It is inlined in the page
+at build time, so the app makes no third-party requests.
+
+The look (serif titles, ochre pills, terracotta and charcoal) is inspired by the fair's website. The
+project does not use La Terra Trema's logo or other marks.
